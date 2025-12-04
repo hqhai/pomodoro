@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Pomodoro Timer",
+  "version": "1.0",
+  "description": "A simple Pomodoro timer with Fire/Ice animations.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "Fire.gif",
+      "48": "Fire.gif",
+      "128": "Fire.gif"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ]
+}

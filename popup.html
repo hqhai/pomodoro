@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Extension specific overrides */
+        body {
+            width: 320px; /* Slightly narrower to fit standard popup sizes nicely */
+            height: 520px; /* Enough height for the vertical stack */
+            margin: 0;
+            padding: 0;
+            background-color: #1e1e2e; /* Match theme bg */
+            overflow: hidden; /* Prevent scrollbars */
+        }
+        
+        .container {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-card {
+            width: 100%;
+            height: 100%;
+            border-radius: 0; /* Full bleed for popup */
+            box-shadow: none;
+            padding: 15px;
+            justify-content: space-between; /* Distribute space */
+        }
+        
+        /* Widget Mode Overrides */
+        body.widget-mode {
+            background: transparent;
+        }
+        
+        body.widget-mode .app-card {
+            background: rgba(30, 30, 46, 0.95); /* Slightly transparent in widget mode */
+            border-radius: 20px; /* Rounded in widget mode */
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+       .btn-detach {
+           background: transparent;
+           border: none;
+           color: #a0a0a0;
+           cursor: pointer;
+       }
+       .btn-detach:hover { color: white; }
+    </style>
+</head>
+<body>
+    <div class="window-frame">
+        <!-- Custom Header -->
+        <div class="custom-header">
+            <div class="header-controls">
+                <button id="btn-zoom-in" class="header-btn" title="Zoom In">+</button>
+                <button id="btn-zoom-out" class="header-btn" title="Zoom Out">-</button>
+                <button id="btn-exit" class="header-btn btn-close" title="Exit">×</button>
+            </div>
+            <!-- Detach button moved to header or kept separate? User asked for "header above including zoom in, zoom out, and exit". 
+                 Detach is still useful. Let's keep it or integrate it. 
+                 For now, I'll keep the detach button in the top-actions inside the card, or move it to header.
+                 Let's keep detach as a separate feature, but maybe the "Exit" button closes the window.
+            -->
+        </div>
+
+        <!-- Main Content Wrapper for Scaling -->
+        <div class="scale-wrapper">
+            <div class="container">
+                <div class="app-card">
+                    <!-- Top Actions (Detach) -->
+                    <div class="top-actions">
+                        <button id="detach-btn" class="btn-icon btn-detach" title="Open as Widget Window">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Progress Ring & Icon (Clickable) -->
+                    <div class="progress-container" id="icon-trigger">
+                        <svg class="progress-ring" width="220" height="220" viewBox="0 0 220 220"> <!-- Added viewBox for scaling -->
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent" r="100" cx="110" cy="110"/>
+                            <circle class="progress-ring__circle" stroke="#ff6b6b" stroke-width="6" fill="transparent" r="100" cx="110" cy="110"/>
+                        </svg>
+                        <div class="icon-wrapper">
+                            <img id="status-icon" src="freeze.webp" alt="Status Icon" class="status-icon">
+                        </div>
+                    </div>
+
+                    <!-- Timer Display -->
+                    <div class="timer-info">
+                        <h1 id="time">25:00</h1>
+                        <p id="mode-text">POMODORO</p>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="controls">
+                        <button id="start-btn" class="btn btn-start">Start</button>
+                        <button id="pause-btn" class="btn btn-pause">Pause</button>
+                        <button id="stop-btn" class="btn btn-stop">Stop</button>
+                    </div>
+
+                    <!-- Cycle Count -->
+                    <div class="footer-info">
+                        <span>Chu kỳ: <span id="cycle-count">0</span>/5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

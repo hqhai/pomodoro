@@ -1,0 +1,387 @@
+/* Extension Specific Styles */
+
+:root {
+    --bg-color: #1e1e2e;
+    --card-bg: #1e1e2e;
+    --text-color: #ffffff;
+    --accent-fire: #ff6b6b;
+    --accent-ice: #4facfe;
+    --btn-start-bg: #8c3a3a;
+    --btn-pause-bg: #4facfe;
+    --btn-stop-bg: #ff4757;
+    --secondary-text: #a0a0a0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Window Frame & Header */
+.window-frame {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+
+.custom-header {
+    height: 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 10px;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-app-region: drag;
+}
+
+.header-controls {
+    display: flex;
+    gap: 5px;
+    -webkit-app-region: no-drag;
+}
+
+.header-btn {
+    background: transparent;
+    border: none;
+    color: #a0a0a0;
+    font-size: 16px;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.header-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-close:hover {
+    background: #ff4757;
+}
+
+/* Responsive Scaling Wrapper */
+.scale-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-card {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border-radius: 0;
+    padding: 2vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Responsive Elements */
+.progress-container {
+    width: 40vh;
+    height: 40vh;
+    max-width: 80vw;
+    max-height: 80vw;
+    margin-bottom: 1vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.progress-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.progress-ring__circle {
+    stroke: var(--accent-fire);
+    stroke-dasharray: 628.32;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+    stroke-linecap: round;
+}
+
+.icon-wrapper {
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.status-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.8));
+    }
+
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+    }
+}
+
+.status-icon.fire {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.status-icon.ice {
+    filter: drop-shadow(0 0 10px rgba(79, 172, 254, 0.6));
+}
+
+/* Timer Info */
+.timer-info {
+    text-align: center;
+    margin-bottom: 1vh;
+}
+
+#time {
+    font-size: 10vh;
+    font-weight: 700;
+    margin-bottom: 0.5vh;
+    letter-spacing: 1px;
+    color: var(--text-color);
+}
+
+#mode-text {
+    color: var(--secondary-text);
+    font-size: 2.5vh;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2vh;
+}
+
+.btn {
+    padding: 1.5vh 3vh;
+    border: none;
+    border-radius: 25px;
+    font-size: 2vh;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.btn-start {
+    background-color: var(--btn-start-bg);
+}
+
+.btn-pause {
+    background-color: var(--btn-pause-bg);
+}
+
+.btn-stop {
+    background-color: var(--btn-stop-bg);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Footer Info */
+.footer-info {
+    color: var(--secondary-text);
+    font-size: 1.8vh;
+}
+
+/* Top Actions (Detach) */
+.top-actions {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--secondary-text);
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.btn-icon:hover {
+    color: var(--text-color);
+}
+
+/* Dynamic States */
+body.paused-state .progress-ring__circle {
+    stroke: var(--accent-ice) !important;
+}
+
+/* Bubble Mode Styles */
+body.bubble-mode {
+    background: #1a1a2e !important;
+    overflow: hidden;
+}
+
+body.bubble-mode .window-frame {
+    background: #1a1a2e !important;
+}
+
+body.bubble-mode .custom-header,
+body.bubble-mode .timer-info,
+body.bubble-mode .controls,
+body.bubble-mode .footer-info,
+body.bubble-mode .top-actions {
+    display: none !important;
+}
+
+body.bubble-mode .scale-wrapper {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #1a1a2e !important;
+}
+
+body.bubble-mode .container {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    background: #1a1a2e !important;
+}
+
+body.bubble-mode .app-card {
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #1a2332 0%, #0d1520 100%) !important;
+    box-shadow:
+        0 0 0 3px #4facfe,
+        0 0 20px rgba(79, 172, 254, 0.5),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+    border: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fire state bubble */
+body.bubble-mode:not(.paused-state) .app-card {
+    box-shadow:
+        0 0 0 3px #ff6b6b,
+        0 0 20px rgba(255, 107, 107, 0.5),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+body.bubble-mode .progress-container {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+}
+
+/* Progress ring styling for bubble mode */
+body.bubble-mode .progress-ring__circle-bg {
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 4px;
+}
+
+body.bubble-mode .progress-ring__circle {
+    stroke-width: 4px;
+    filter: drop-shadow(0 0 6px currentColor);
+}
+
+body.bubble-mode .icon-wrapper {
+    width: 60%;
+    height: 60%;
+}
+
+/* Sparkle effects */
+body.bubble-mode .app-card::before,
+body.bubble-mode .app-card::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8);
+    animation: sparkle 2s ease-in-out infinite;
+    z-index: 10;
+}
+
+body.bubble-mode .app-card::before {
+    top: 22%;
+    left: 22%;
+}
+
+body.bubble-mode .app-card::after {
+    bottom: 30%;
+    right: 20%;
+    animation-delay: 1s;
+    width: 3px;
+    height: 3px;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
